@@ -1,0 +1,57 @@
+<style>
+.tkx{--ink:var(--global-text-color,#494e52);--soft:#6a6f73;--card:rgba(120,135,165,.10);--line:rgba(120,135,165,.28);--acc:#1a5fd0;--title:#14213d;--onacc:#fff;--talk:#e8871e;--poster:#7a3e9d;--ws:#1b7f5c;--bgc:#fff}
+html[data-theme="dark"] .tkx{--soft:#a9aec0;--card:rgba(160,175,210,.10);--line:rgba(160,175,210,.25);--acc:#e0a93b;--title:#f1f2f7;--onacc:#1b1b2f;--talk:#e0a93b;--poster:#c58ae6;--ws:#3cc48d;--bgc:#1c1c24}
+.tkx *{box-sizing:border-box}
+.tkx .tools{display:flex;flex-wrap:wrap;gap:.45em;align-items:center;margin:.6em 0}
+.tkx .tools input{font:inherit;font-size:.85em;padding:.35em .9em;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-width:190px}
+.tkx .tools button{font:inherit;font-size:.82em;padding:.3em .95em;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:.2s;display:flex;align-items:center;gap:.4em}
+.tkx .tools button i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.tkx .tools button.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.tkx h2.yr{font-size:1.1em;font-weight:500;color:var(--soft);margin:1.4em 0 .6em;padding:0;border:0;display:flex;align-items:center;gap:.7em}
+.tkx h2.yr::after{content:"";flex:1;height:1px;background:var(--line)}
+.tkx .tl{position:relative;margin-left:.2em;padding-left:1.3em;border-left:2px solid var(--line)}
+.tkx .talk{position:relative;display:grid;grid-template-columns:78px 1fr;gap:1em;align-items:center;background:var(--card);border-radius:10px;padding:.85em 1em;margin:0 0 .7em;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.tkx .talk::before{content:"";position:absolute;left:calc(-1.3em - 7px);top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--c);border:2px solid var(--bgc)}
+.tkx .talk:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.tkx .talk.hide{display:none}
+.tkx .badge{height:74px;border-radius:10px;background:#fff;border:2px solid var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.tkx .badge b{font-size:.98em;color:var(--c);font-weight:800;line-height:1}
+.tkx .badge small{font-size:.62em;color:#666;margin-top:.2em}
+.tkx .when{font-size:.74em;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.tkx .talk h3{margin:.1em 0 .3em;font-size:.98em;line-height:1.35;color:var(--title)}
+.tkx .talk h3 a{color:inherit;text-decoration:none;border:0}.tkx .talk:hover h3 a{color:var(--acc);text-decoration:underline}
+.tkx .meta{font-size:.84em;color:var(--soft);margin:0}
+.tkx .pills{margin:.35em 0 0;display:flex;flex-wrap:wrap;gap:.35em;align-items:center}
+.tkx .pill{font-size:.72em;font-weight:700;padding:.08em .65em;border-radius:999px;border:1px solid var(--c);color:var(--c)}
+.tkx .pill.role{border-color:var(--line);color:var(--soft)}
+.tkx .lk{font-size:.78em;font-weight:700}.tkx .lk a{color:var(--acc);text-decoration:none;border:0}.tkx .lk a:hover{text-decoration:underline}
+.tkx .empty{display:none;color:var(--soft);padding:1em 0}
+@media(max-width:640px){.tkx .talk{grid-template-columns:62px 1fr}.tkx .badge{height:62px}}
+</style>
+<div class="tkx">
+<div class="tools"><input id="tkq" placeholder="Search title, venue…"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="Talk"><i style="background:var(--talk)"></i>Talks</button><button type="button" data-f="Poster"><i style="background:var(--poster)"></i>Posters</button><button type="button" data-f="Workshop"><i style="background:var(--ws)"></i>Workshops</button></div>
+<div id="tklist"></div>
+<div class="empty" id="tkempty">No presentations match.</div>
+</div>
+<script>
+(function(){var root=document.querySelector('.tkx');var D=[{"d":"2026-10-29","k":"Poster","ab":"UKDF","v":"UK Droplets Forum 2026","loc":"Dyson Institute of Engineering and Technology, United Kingdom","role":"Poster presenter","t":"Numerical Simulation of Two-Phase Closed Thermosiphon Systems for Cooling and Heat Recovery in Data Centers","u":"https://www.dysoninstitute.ac.uk/research/events/uk-droplets-forum-2026/","ul":"Event page"},{"d":"2026-06","k":"Talk","ab":"ProHyp","v":"ProHyp 2026","loc":"Strasbourg, France","role":"Speaker","t":"Dimensionless Study of Flow and Thermal Performance in a Two-Phase Closed Thermosiphon","u":"https://indico.math.cnrs.fr/event/15604/","ul":"Event page"},{"d":"2025-10","k":"Talk","ab":"NILES","v":"IEEE NILES 2025","loc":"Giza, Egypt","role":"Speaker","t":"Effect of Filling Ratio on Two-Phase Closed Thermosiphon Heat Transfer Under Constant Confinement and Weber Number","u":"https://doi.org/10.1109/niles68063.2025.11232064","ul":"Paper"},{"d":"2025-10","k":"Talk","ab":"ICEEM","v":"ICEEM 2025 (4th IEEE International Conference on Electronic Engineering)","loc":"Menouf, Egypt","role":"Speaker","t":"Influence of Filling Ratio on Flow Pattern in a Two-Phase Closed Thermosiphon at Fixed Confinement Number","u":"https://doi.org/10.1109/iceem66692.2025.11225207","ul":"Paper"},{"d":"2025-08","k":"Talk","ab":"CFM","v":"26e Congrès Français de Mécanique (CFM2025)","loc":"","role":"Speaker","t":"Numerical Investigation of Condensation Time Relaxation Coefficients in Two-Phase Thermosiphon Systems for Low-Pressure Applications","u":"https://cfm2025.sciencesconf.org/611876","ul":"Paper"},{"d":"2023-10","k":"Talk","ab":"ICEEM","v":"ICEEM 2023 (3rd IEEE International Conference on Electronic Engineering)","loc":"","role":"Speaker","t":"Assessing the Effects of Stenosis and Aneurysms on Hemodynamic Parameters: A Numerical Investigation","u":"https://doi.org/10.1109/ICEEM58740.2023.10319571","ul":"Paper"},{"d":"2023-01","k":"Workshop","ab":"MU","v":"Menoufia University","loc":"Egypt","role":"Main speaker","t":"Blood Flow CFD Training Workshop","u":"","ul":""},{"d":"2021-07","k":"Talk","ab":"ICEEM","v":"ICEEM 2021 (2nd IEEE International Conference on Electronic Engineering)","loc":"","role":"Speaker","t":"Flow structure and heat transfer around curved corners cylinder at variable attack angles","u":"https://doi.org/10.1109/ICEEM52022.2021.9480633","ul":"Paper"}];var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var C={Talk:'var(--talk)',Poster:'var(--poster)',Workshop:'var(--ws)'};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+var list=root.querySelector('#tklist'),yrs=[];
+D.forEach(function(d){var y=d.d.slice(0,4);if(yrs.indexOf(y)<0)yrs.push(y)});
+yrs.forEach(function(y){var h=document.createElement('h2');h.className='yr';h.textContent=y;list.appendChild(h);
+var tl=document.createElement('div');tl.className='tl';
+D.filter(function(d){return d.d.slice(0,4)==y}).forEach(function(d){
+var m=+d.d.slice(5,7),a=document.createElement('article');a.className='talk';a.style.setProperty('--c',C[d.k]);a.setAttribute('data-k',d.k);
+a.innerHTML='<div class="badge"><b>'+esc(d.ab)+'</b><small>'+M[m-1]+' '+y+'</small></div><div><div class="when">'+M[m-1]+' '+y+'</div><h3>'+(d.u?'<a href="'+d.u+'" target="_blank" rel="noopener">'+esc(d.t)+'</a>':esc(d.t))+'</h3><p class="meta">'+esc(d.v)+(d.loc?' · '+esc(d.loc):'')+'</p><div class="pills"><span class="pill">'+d.k+'</span><span class="pill role">'+esc(d.role)+'</span>'+(d.u?'<span class="lk"><a href="'+d.u+'" target="_blank" rel="noopener">'+esc(d.ul)+' &rarr;</a></span>':'')+'</div></div>';
+a.onclick=function(e){if(e.target.closest('a'))return;if(d.u)window.open(d.u,'_blank','noopener')};
+tl.appendChild(a)});
+list.appendChild(tl)});
+var F='all',cards=[].slice.call(root.querySelectorAll('.talk'));
+function run(){var q=root.querySelector('#tkq').value.toLowerCase(),any=false;cards.forEach(function(c){var ok=(F=='all'||c.getAttribute('data-k')==F)&&c.textContent.toLowerCase().indexOf(q)>-1;c.classList.toggle('hide',!ok);if(ok)any=true});
+[].forEach.call(root.querySelectorAll('.tl'),function(t){var n=t.querySelectorAll('.talk:not(.hide)').length;t.style.display=n?'':'none';t.previousElementSibling.style.display=n?'':'none'});
+root.querySelector('#tkempty').style.display=any?'none':'block'}
+root.querySelector('#tkq').addEventListener('input',run);
+[].forEach.call(root.querySelectorAll('.tools button'),function(b){b.addEventListener('click',function(){F=b.getAttribute('data-f');[].forEach.call(root.querySelectorAll('.tools button'),function(x){x.classList.toggle('on',x===b)});run()})});
+})();
+</script>
