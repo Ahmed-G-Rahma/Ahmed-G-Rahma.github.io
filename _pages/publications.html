@@ -2,14 +2,14 @@
 layout: archive
 title: "Publications"
 permalink: /publications/
-author_profile: false
+author_profile: true
 ---
 {% if site.author.googlescholar %}<p>You can also find my articles on <a href="{{ site.author.googlescholar }}">my Google Scholar profile</a>.</p>{% endif %}
 <style>
 .pbx{--ink:var(--global-text-color,#494e52);--soft:#6a6f73;--card:rgba(120,135,165,.10);--line:rgba(120,135,165,.28);--acc:#1a5fd0;--title:#14213d;--onacc:#fff;margin-top:.5em}
 html[data-theme="dark"] .pbx{--soft:#a9aec0;--card:rgba(160,175,210,.10);--line:rgba(160,175,210,.25);--acc:#e0a93b;--title:#f1f2f7;--onacc:#1b1b2f}
 .pbx *{box-sizing:border-box}
-.pbx .layout{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:2em;align-items:start}
+.pbx .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:2em;align-items:start}
 .pbx .stats{display:flex;flex-wrap:wrap;gap:.5em 2.2em;margin:.2em 0 1.2em}
 .pbx .stats div b{display:block;font-size:2.2em;line-height:1.1;color:var(--acc);font-weight:500}
 .pbx .stats div span{font-size:.72em;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);font-weight:700}
@@ -39,7 +39,8 @@ html[data-theme="dark"] .pbx{--soft:#a9aec0;--card:rgba(160,175,210,.10);--line:
 .pbx .abs{font-size:.85em;margin:.4em 0}
 .pbx .kw{display:flex;flex-wrap:wrap;gap:.3em;margin:.4em 0}
 .pbx .kw span{font-size:.72em;padding:.05em .6em;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
-.pbx aside{position:sticky;top:4.5em;font-size:.85em;padding-top:.5em}
+.pbx aside{display:none;position:sticky;top:4.5em;font-size:.85em;padding-top:.5em}
+@media(min-width:1650px){.pbx .layout{grid-template-columns:minmax(0,1fr) 170px}.pbx aside{display:block}}
 .pbx aside b{color:var(--title)}
 .pbx aside ul{list-style:none;margin:.4em 0 0;padding:0 0 0 .9em;border-left:1px solid var(--line)}
 .pbx aside li{margin:.2em 0;padding:0}
