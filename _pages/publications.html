@@ -49,6 +49,13 @@ html[data-theme="dark"] .pbx{--soft:#a9aec0;--card:rgba(160,175,210,.10);--line:
 .pbx aside li ul{padding-left:.9em;border:0}
 .pbx .sec,.pbx .yr{scroll-margin-top:4.5em}
 @media(max-width:900px){.pbx .pub{grid-template-columns:64px 1fr}.pbx .vlogo{height:64px}.pbx .vlogo small{display:none}}
+.pbx .jump{display:flex;flex-wrap:wrap;gap:.4em;margin:.6em 0 .2em}
+.pbx .jump a{font-size:.8em;font-weight:600;padding:.25em .9em;border-radius:999px;background:var(--card);color:var(--acc);text-decoration:none;border:1px solid var(--line)}
+.pbx .jump a:hover{background:var(--acc);color:var(--onacc)}
+@media(min-width:1650px){.pbx .jump{display:none}}
+.pbx .pub{cursor:pointer}
+.pbx .body h4 a{color:inherit;text-decoration:none;border:0}
+.pbx .pub:hover .body h4 a{color:var(--acc);text-decoration:underline}
 </style>
 <div class="pbx"><div class="layout"><main>
 <div class="stats"><div><b>12</b><span>Journal articles</span></div><div><b>9</b><span>Conference papers</span></div><div><b>1</b><span>Book chapter</span></div><div><b>8</b><span>First-author journal papers</span></div></div>
