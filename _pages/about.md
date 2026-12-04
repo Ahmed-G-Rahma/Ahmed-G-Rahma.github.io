@@ -48,3 +48,5 @@ Editorial and volunteer work
 * Associate Editor, [Journal of Engineering and Applied Science](https://link.springer.com/journal/44147)
 * Peer reviewer for journals: Applied Thermal Engineering; International Communications in Heat and Mass Transfer; Energy; Scientific Reports; Physics of Fluids; Journal of Engineering and Applied Science; Adsorption; Discover Mechanical Engineering; BMC Musculoskeletal Disorders
 * Conference reviewer: The 7th International Conference on Biological Information and Biomedical Engineering (BIBE 2024)
+
+{% include career-timeline.html %}
