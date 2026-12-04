@@ -1,0 +1,60 @@
+<style>
+.nwx{--ink:var(--global-text-color,#494e52);--soft:#6a6f73;--card:rgba(120,135,165,.10);--line:rgba(120,135,165,.28);--acc:#1a5fd0;--title:#14213d;--onacc:#fff;--bgc:#fff;--k1:#1a5fd0;--k2:#e8871e;--k3:#7a3e9d;--k4:#1b7f5c}
+html[data-theme="dark"] .nwx{--soft:#a9aec0;--card:rgba(160,175,210,.10);--line:rgba(160,175,210,.25);--acc:#e0a93b;--title:#f1f2f7;--onacc:#1b1b2f;--bgc:#1c1c24;--k1:#6aa0ff;--k2:#e0a93b;--k3:#c58ae6;--k4:#3cc48d}
+.nwx *{box-sizing:border-box}
+.nwx .intro{margin:.2em 0 .6em;font-size:.95em}
+.nwx .tools{display:flex;flex-wrap:wrap;gap:.45em;align-items:center;margin:.6em 0}
+.nwx .tools input{font:inherit;font-size:.85em;padding:.35em .9em;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-width:190px}
+.nwx .tools button{font:inherit;font-size:.82em;padding:.3em .95em;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:.2s;display:flex;align-items:center;gap:.4em}
+.nwx .tools button i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.nwx .tools button.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.nwx h2.yr{font-size:1.1em;font-weight:500;color:var(--soft);margin:1.4em 0 .6em;padding:0;border:0;display:flex;align-items:center;gap:.7em}
+.nwx h2.yr::after{content:"";flex:1;height:1px;background:var(--line)}
+.nwx .tl{position:relative;margin-left:.2em;padding-left:1.3em;border-left:2px solid var(--line)}
+.nwx .nw{position:relative;display:grid;grid-template-columns:168px 1fr;gap:1em;align-items:start;background:var(--card);border-radius:12px;padding:.85em 1em .85em .85em;margin:0 0 .8em;transition:transform .2s,box-shadow .2s}
+.nwx .nw::before{content:"";position:absolute;left:calc(-1.3em - 7px);top:1.5em;width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid var(--bgc)}
+.nwx .nw:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.nwx .nw.hide{display:none}
+.nwx .nw[data-k="Publication"]{--c:var(--k1)}.nwx .nw[data-k="Conference"]{--c:var(--k2)}.nwx .nw[data-k="PhD"]{--c:var(--k3)}.nwx .nw[data-k="Project"]{--c:var(--k4)}
+.nwx .nw:not([data-k="Publication"]):not([data-k="Conference"]):not([data-k="PhD"]):not([data-k="Project"]){--c:var(--acc)}
+.nwx .im{display:block;height:124px;border-radius:9px;overflow:hidden;background:#fff;border:2px solid var(--c)}
+.nwx .im img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .35s}
+.nwx .nw:hover .im img{transform:scale(1.05)}
+.nwx .meta{display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin:0 0 .25em}
+.nwx .tg{font-size:.68em;font-weight:700;padding:.08em .7em;border-radius:999px;border:1px solid var(--c);color:var(--c)}
+.nwx .dt{font-size:.76em;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.nwx .nw h3{margin:.1em 0 .3em;font-size:.98em;line-height:1.35;padding:0;border:0}
+.nwx .nw h3 a{color:var(--title);text-decoration:none;border:0}.nwx .nw h3 a:hover{color:var(--acc);text-decoration:underline}
+.nwx .tx{margin:0;font-size:.88em;line-height:1.5;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nwx .nw.open .tx{display:block;-webkit-line-clamp:unset;overflow:visible}
+.nwx .acts{display:flex;flex-wrap:wrap;gap:.9em;align-items:center;margin:.45em 0 0;font-size:.8em;font-weight:700}
+.nwx .acts a{color:var(--acc);text-decoration:none;border:0}.nwx .acts a:hover{text-decoration:underline}
+.nwx .more{font:inherit;font-weight:700;background:none;border:0;padding:0;color:var(--soft);cursor:pointer}
+.nwx .more:hover{color:var(--acc)}
+.nwx .empty{display:none;color:var(--soft);padding:1em 0}
+@media(max-width:640px){.nwx .nw{grid-template-columns:1fr}.nwx .im{height:170px}}
+</style>
+<div class="nwx">
+<p class="intro">Latest updates on publications, conferences and the 2PhaseEx project. Each item links to the original LinkedIn post or to the related document.</p>
+<div class="tools"><input id="nwq" placeholder="Search news…"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="Publication"><i style="background:var(--k1)"></i>Publications</button><button type="button" data-f="Conference"><i style="background:var(--k2)"></i>Conferences</button><button type="button" data-f="Project"><i style="background:var(--k4)"></i>Projects</button><button type="button" data-f="PhD"><i style="background:var(--k3)"></i>PhD</button></div>
+<div id="nwlist">
+{% for n in site.data.news %}
+<article class="nw" data-k="{{ n.tag }}" data-y="{{ n.date | date: "%Y" }}"><a class="im" href="{{ n.url }}" target="_blank" rel="noopener"><img src="{{ n.image }}" alt="{{ n.title | escape }}" loading="lazy"></a><div><div class="meta"><span class="tg">{{ n.tag }}</span><span class="dt">{{ n.date | date: "%-d %B %Y" }}</span></div><h3><a href="{{ n.url }}" target="_blank" rel="noopener">{{ n.title }}</a></h3><p class="tx">{{ n.text }}</p><div class="acts"><a href="{{ n.url }}" target="_blank" rel="noopener">{{ n.label | default: "View the post on LinkedIn" }} &rarr;</a></div></div></article>
+{% endfor %}
+</div>
+<div class="empty" id="nwempty">No news matches.</div>
+</div>
+<script>
+(function(){var root=document.querySelector('.nwx');if(!root)return;
+var list=root.querySelector('#nwlist'),cards=[].slice.call(list.querySelectorAll('.nw')),last='';
+cards.forEach(function(c){var y=c.getAttribute('data-y');if(y!==last){last=y;var h=document.createElement('h2');h.className='yr';h.textContent=y;list.appendChild(h);var tl=document.createElement('div');tl.className='tl';list.appendChild(tl)}
+list.lastElementChild.appendChild(c);
+var t=c.querySelector('.tx');if(t.scrollHeight>t.clientHeight+2){var b=document.createElement('button');b.type='button';b.className='more';b.textContent='Read more';b.addEventListener('click',function(){var o=c.classList.toggle('open');b.textContent=o?'Show less':'Read more'});c.querySelector('.acts').insertBefore(b,c.querySelector('.acts').firstChild)}});
+var F='all';
+function run(){var q=root.querySelector('#nwq').value.toLowerCase(),any=false;cards.forEach(function(c){var ok=(F==='all'||c.getAttribute('data-k')===F)&&c.textContent.toLowerCase().indexOf(q)>-1;c.classList.toggle('hide',!ok);if(ok)any=true});
+[].forEach.call(root.querySelectorAll('.tl'),function(t){var n=t.querySelectorAll('.nw:not(.hide)').length;t.style.display=n?'':'none';t.previousElementSibling.style.display=n?'':'none'});
+root.querySelector('#nwempty').style.display=any?'none':'block'}
+root.querySelector('#nwq').addEventListener('input',run);
+[].forEach.call(root.querySelectorAll('.tools button'),function(b){b.addEventListener('click',function(){F=b.getAttribute('data-f');[].forEach.call(root.querySelectorAll('.tools button'),function(x){x.classList.toggle('on',x===b)});run()})});
+})();
+</script>
