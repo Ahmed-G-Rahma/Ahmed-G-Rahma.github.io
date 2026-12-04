@@ -1,0 +1,49 @@
+<style>
+.tcx{--ink:var(--global-text-color,#494e52);--soft:#6a6f73;--card:rgba(120,135,165,.10);--line:rgba(120,135,165,.28);--acc:#1a5fd0;--title:#14213d;--onacc:#fff;--bgc:#fff;--fr:#1a5fd0;--eg:#1b7f5c;--lab:#7a3e9d}
+html[data-theme="dark"] .tcx{--soft:#a9aec0;--card:rgba(160,175,210,.10);--line:rgba(160,175,210,.25);--acc:#e0a93b;--title:#f1f2f7;--onacc:#1b1b2f;--bgc:#1c1c24;--fr:#e0a93b;--eg:#3cc48d;--lab:#c58ae6}
+.tcx *{box-sizing:border-box}
+.tcx .sum{margin:.2em 0 .9em;padding:.8em 1em;border-radius:12px;background:var(--card);font-size:.95em;line-height:1.55;border-left:5px solid var(--acc)}
+.tcx .tools{display:flex;flex-wrap:wrap;gap:.45em;align-items:center;margin:.6em 0 1em}
+.tcx .tools button{font:inherit;font-size:.82em;padding:.3em .95em;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:.2s;display:flex;align-items:center;gap:.4em}
+.tcx .tools button i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.tcx .tools button.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.tcx .tl{position:relative;margin-left:.2em;padding-left:1.3em;border-left:2px solid var(--line)}
+.tcx .role{position:relative;display:grid;grid-template-columns:78px 1fr;gap:1em;align-items:start;background:var(--card);border-radius:12px;padding:.9em 1em;margin:0 0 .8em;transition:transform .2s,box-shadow .2s}
+.tcx .role::before{content:"";position:absolute;left:calc(-1.3em - 7px);top:1.7em;width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid var(--bgc)}
+.tcx .role:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.tcx .role.hide{display:none}
+.tcx .role[data-c="fr"]{--c:var(--fr)}.tcx .role[data-c="eg"]{--c:var(--eg)}
+.tcx .badge{height:74px;border-radius:10px;background:#fff;border:2px solid var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.tcx .badge b{font-size:.9em;color:var(--c);font-weight:800;line-height:1}
+.tcx .badge small{font-size:.6em;color:#666;margin-top:.25em}
+.tcx .when{font-size:.76em;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.tcx .when em{font-style:normal;font-weight:400;text-transform:none;letter-spacing:0;color:var(--soft);margin-left:.5em}
+.tcx .role h3{margin:.1em 0 .3em;font-size:1.02em;line-height:1.35;color:var(--title);padding:0;border:0}
+.tcx .pills{margin:0 0 .6em;display:flex;flex-wrap:wrap;gap:.35em}
+.tcx .pill{font-size:.72em;font-weight:700;padding:.08em .7em;border-radius:999px;border:1px solid var(--c);color:var(--c)}
+.tcx .pill.n{border-color:var(--line);color:var(--soft)}
+.tcx ul.cs{list-style:none;margin:0;padding:0}
+.tcx ul.cs li{padding:.45em 0 .45em .8em;border-left:3px solid var(--line);margin:0 0 .4em;font-size:.92em;line-height:1.5}
+.tcx ul.cs li:hover{border-left-color:var(--c)}
+.tcx ul.cs strong{color:var(--title)}
+.tcx .tag{font-size:.74em;font-weight:700;padding:.05em .6em;border-radius:999px;margin-left:.4em;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
+.tcx .tag.h{border-color:var(--lab);color:var(--lab)}
+.tcx .tag.h.cfd{border-color:var(--fr);color:var(--fr)}
+.tcx ul.cs span.d{display:block;color:var(--ink);opacity:.9;margin-top:.15em}
+@media(max-width:640px){.tcx .role{grid-template-columns:1fr}.tcx .badge{height:54px;width:90px}}
+</style>
+<div class="tcx">
+<p class="sum"><strong>Teaching experience:</strong> three teaching assistant roles in France and Egypt, with 64 h per year of teaching in France (36 h of computational fluid mechanics and 28 h of laboratory sessions).</p>
+<div class="tools"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="fr"><i style="background:var(--fr)"></i>France</button><button type="button" data-f="eg"><i style="background:var(--eg)"></i>Egypt</button></div>
+<div class="tl">
+<article class="role" data-c="fr"><div class="badge"><b>UNISTRA</b><small>2024&ndash;26</small></div><div><div class="when">Sep 2024 &ndash; Oct 2026</div><h3>University of Strasbourg</h3><div class="pills"><span class="pill">Teaching assistant</span><span class="pill n">Strasbourg, France</span></div><ul class="cs"><li><strong>Advanced computational fluid mechanics</strong><span class="tag h cfd">36 h per year</span><span class="d">Guided students in advanced computational fluid mechanics, including practical use of CFD software.</span></li></ul></div></article>
+<article class="role" data-c="fr"><div class="badge"><b>ICAM</b><small>2024&ndash;26</small></div><div><div class="when">Sep 2024 &ndash; Oct 2026</div><h3>Icam Strasbourg-Europe</h3><div class="pills"><span class="pill">Teaching assistant</span><span class="pill n">Strasbourg, France</span></div><ul class="cs"><li><strong>Fluid mechanics laboratory sessions</strong><span class="tag h">28 h per year</span><span class="d">Supervised fluid mechanics laboratory sessions, assisting students with experiments and data analysis.</span></li></ul></div></article>
+<article class="role" data-c="eg"><div class="badge"><b>MUST</b><small>2019&ndash;21</small></div><div><div class="when">Jul 2019 &ndash; Jan 2021<em>about 1.5 years</em></div><h3>Misr University for Science and Technology</h3><div class="pills"><span class="pill">Teaching assistant</span><span class="pill n">Faculty of Engineering</span><span class="pill n">Giza, Egypt</span></div><ul class="cs"><li><strong>Heat Transfer</strong><span class="tag">ME 314</span></li><li><strong>Heat Exchanger Design</strong><span class="tag">ME 564</span></li><li><strong>Refrigeration and Air-Conditioning</strong><span class="tag">ME 412</span></li><li><strong>Introduction to Finite Element Analysis</strong><span class="tag">ME 504</span></li></ul></div></article>
+</div>
+</div>
+<script>
+(function(){var root=document.querySelector('.tcx');if(!root)return;
+var rs=[].slice.call(root.querySelectorAll('.role')),bs=[].slice.call(root.querySelectorAll('.tools button'));
+bs.forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-f');bs.forEach(function(x){x.classList.toggle('on',x===b)});rs.forEach(function(r){r.classList.toggle('hide',f!=='all'&&r.getAttribute('data-c')!==f)})})});
+})();
+</script>
