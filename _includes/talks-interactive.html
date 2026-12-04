@@ -55,3 +55,4 @@ root.querySelector('#tkq').addEventListener('input',run);
 [].forEach.call(root.querySelectorAll('.tools button'),function(b){b.addEventListener('click',function(){F=b.getAttribute('data-f');[].forEach.call(root.querySelectorAll('.tools button'),function(x){x.classList.toggle('on',x===b)});run()})});
 })();
 </script>
+{% include year-rail.html root=".tkx" %}
