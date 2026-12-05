@@ -20,6 +20,9 @@ html[data-theme="dark"] .nwx{--soft:#a9aec0;--card:rgba(160,175,210,.10);--line:
 .nwx .im{display:block;height:124px;border-radius:9px;overflow:hidden;background:#fff;border:2px solid var(--c)}
 .nwx .im img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .35s}
 .nwx .nw:hover .im img{transform:scale(1.05)}
+.nwx .im.ph{display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 14%,var(--bgc));color:var(--c)}
+.nwx .im.ph svg{width:46px;height:46px;opacity:.9;transition:transform .35s}
+.nwx .nw:hover .im.ph svg{transform:scale(1.1)}
 .nwx .meta{display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin:0 0 .25em}
 .nwx .tg{font-size:.68em;font-weight:700;padding:.08em .7em;border-radius:999px;border:1px solid var(--c);color:var(--c)}
 .nwx .dt{font-size:.76em;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
@@ -35,11 +38,11 @@ html[data-theme="dark"] .nwx{--soft:#a9aec0;--card:rgba(160,175,210,.10);--line:
 @media(max-width:640px){.nwx .nw{grid-template-columns:1fr}.nwx .im{height:170px}}
 </style>
 <div class="nwx">
-<p class="intro">Latest updates on publications, conferences and the 2PhaseEx project. Each item links to the original LinkedIn post or to the related document.</p>
+<p class="intro">Latest updates on publications, conferences and the 2PhaseEx project. Each item links to the original post, the team page or the related document.</p>
 <div class="tools"><input id="nwq" placeholder="Search news…"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="Publication"><i style="background:var(--k1)"></i>Publications</button><button type="button" data-f="Conference"><i style="background:var(--k2)"></i>Conferences</button><button type="button" data-f="Project"><i style="background:var(--k4)"></i>Projects</button><button type="button" data-f="PhD"><i style="background:var(--k3)"></i>PhD</button></div>
 <div id="nwlist">
 {% for n in site.data.news %}
-<article class="nw" data-k="{{ n.tag }}" data-y="{{ n.date | date: "%Y" }}"><a class="im" href="{{ n.url }}" target="_blank" rel="noopener"><img src="{{ n.image }}" alt="{{ n.title | escape }}" loading="lazy"></a><div><div class="meta"><span class="tg">{{ n.tag }}</span><span class="dt">{{ n.date | date: "%-d %B %Y" }}</span></div><h3><a href="{{ n.url }}" target="_blank" rel="noopener">{{ n.title }}</a></h3><p class="tx">{{ n.text }}</p><div class="acts"><a href="{{ n.url }}" target="_blank" rel="noopener">{{ n.label | default: "View the post on LinkedIn" }} &rarr;</a></div></div></article>
+<article class="nw" data-k="{{ n.tag }}" data-y="{{ n.date | date: "%Y" }}"><a class="im{% unless n.image %} ph{% endunless %}" href="{{ n.url }}" target="_blank" rel="noopener">{% if n.image %}<img src="{{ n.image }}" alt="{{ n.title | escape }}" loading="lazy">{% else %}<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="10" width="34" height="30" rx="4"/><path d="M7 19h34M15 6v8M33 6v8"/><circle cx="18" cy="28" r="2"/><circle cx="30" cy="28" r="2"/><path d="M18 33h12"/></svg>{% endif %}</a><div><div class="meta"><span class="tg">{{ n.tag }}</span><span class="dt">{{ n.date | date: "%-d %B %Y" }}</span></div><h3><a href="{{ n.url }}" target="_blank" rel="noopener">{{ n.title }}</a></h3><p class="tx">{{ n.text }}</p><div class="acts"><a href="{{ n.url }}" target="_blank" rel="noopener">{{ n.label | default: "View the post on LinkedIn" }} &rarr;</a></div></div></article>
 {% endfor %}
 </div>
 <div class="empty" id="nwempty">No news matches.</div>
