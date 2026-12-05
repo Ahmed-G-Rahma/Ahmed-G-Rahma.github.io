@@ -42,19 +42,20 @@
   image: /images/2026-04-19.jpg
   url: https://www.linkedin.com/posts/ahmed-g-rahma-233993190_thermal-and-flow-pattern-analysis-under-confinement-share-7451723723415588864-O7_0/
 
+- date: 2026-02-05
+  tag: Project
+  title: "2PhaseEx mid-term meeting at ICube, Strasbourg"
+  text: "The INTERREG 2PhaseEx project held its mid-term meeting on 5 February 2026 at ICube (Manufacture des Tabacs), with about twenty participants: project partners, R&D engineers from the associated companies, representatives of the co-funding partners and students. I presented the progress of my thesis, \"Numerical Simulation of a Closed-Loop Two-Phase Heat Exchanger Based on the Thermosiphon Principle\", together with Frédy Abadassi (ICube, INSA Strasbourg) and Marius Benkler (HKA). Florian Hanslik (Schneider Electric) gave a talk on direct chip cooling. The day ended with a lab tour and a demonstration of the closed-loop thermosiphon heat-exchanger prototype."
+  image: /images/2026-02-05.jpg
+  url: "https://mecaflu.icube.unistra.fr/index.php?title=Actualit%C3%A9s_2PhaseEx#R.C3.A9union_de_mi-parcours_du_projet_INTERREG_2PhaseEx"
+  label: "Read on the MecaFlu team page"
+
 - date: 2025-12-18
   tag: Publication
   title: "Review of refrigerants for two-phase thermosiphon cooling in data centers"
   text: "A review that classifies the refrigerants reported in the literature and supports practical refrigerant selection for thermosiphon data-center cooling. Published open access in the Journal of Engineering and Applied Science (Springer Nature)."
   image: /images/2025-12-18.jpg
   url: https://www.linkedin.com/posts/ahmed-g-rahma-233993190_two-phase-thermosiphon-cooling-in-data-centers-share-7407343607570915329-cVMY/
-
-- date: 2025-11-15
-  tag: Publication
-  title: "NILES 2025 conference paper now online"
-  text: "\"Effect of Filling Ratio on Two-Phase Closed Thermosiphon Heat Transfer under Constant Confinement and Weber Number\" is available in IEEE Xplore."
-  image: /images/2025-11-15.png
-  url: https://www.linkedin.com/posts/ahmed-g-rahma-233993190_excited-to-share-that-our-conference-paper-share-7395397227235667968-rj7H/
 
 - date: 2025-11-13
   tag: Publication
@@ -63,19 +64,19 @@
   image: /images/2025-11-13.png
   url: https://www.linkedin.com/posts/ahmed-g-rahma-233993190_im-happy-to-share-our-recent-publication-share-7394783962973315073-rPvq/
 
-- date: 2025-11-07
-  tag: Publication
-  title: "ICEEM-2025 conference paper now online"
-  text: "\"Influence of Filling Ratio on Flow Pattern in a Two-Phase Closed Thermosiphon at Fixed Confinement Number\" is available in IEEE Xplore."
-  image: /images/2025-11-07.png
-  url: https://www.linkedin.com/posts/ahmed-g-rahma-233993190_excited-to-share-that-our-conference-paper-share-7392455402300424192-CRUR/
-
 - date: 2025-10-27
   tag: Conference
   title: "Presentation at NILES 2025"
   text: "Presented \"Effect of Filling Ratio on Two-Phase Closed Thermosiphon Heat Transfer under Constant Confinement and Weber Number\" as part of the 2PhaseEx project."
   image: /images/2025-10-27.jpg
   url: https://www.linkedin.com/posts/ahmed-g-rahma-233993190_it-was-a-great-pleasure-to-present-our-conference-share-7388528424736309248-fb5l/
+
+- date: 2025-10-16
+  tag: Conference
+  title: "Poster day of the MSII doctoral school"
+  text: "On 16 October 2025, ICube doctoral students took part in the poster day of the MSII doctoral school (Mathematics, Information Sciences and Engineering, Strasbourg). I presented the results of my 2PhaseEx work in a poster titled \"Numerical Simulation of a Closed-Loop Two-Phase Heat Exchanger Based on the Thermosiphon Principle\", next to Frédy Abadassi's poster on the experimental two-phase heat exchanger for thermal management and heat recovery."
+  url: "https://mecaflu.icube.unistra.fr/index.php?title=Actualit%C3%A9s_2PhaseEx#Journ.C3.A9e_Poster_-_Ecole_Doctorale_MSII"
+  label: "Read on the MecaFlu team page"
 
 - date: 2025-10-09
   tag: Conference
@@ -104,6 +105,13 @@
   text: "A numerical assessment of the coefficients needed to predict condensation accurately in two-phase thermosiphons at atmospheric and subatmospheric pressure."
   image: /images/2025-07-08.jpg
   url: https://www.linkedin.com/posts/ahmed-g-rahma-233993190_numerical-assessment-of-condensation-time-share-7348402494579892226-gqu8/
+
+- date: 2024-12-15
+  tag: Conference
+  title: "Boiling Winter School, Aussois"
+  text: "From 15 to 20 December 2024, the 2PhaseEx team attended the winter school \"Boiling Phenomena: physics and characterization\" at the Paul Langevin centre in Aussois, France, with Dr. Denis Funfschilling, Dr. Abderahmane Marouf, Frédy Abadassi and Jiyan Akyol. We presented the poster \"Numerical and experimental study of a closed-loop two-phase heat exchanger based on the thermosiphon principle using environmentally friendly fluids for thermal energy recovery\"."
+  url: "https://mecaflu.icube.unistra.fr/index.php?title=Actualit%C3%A9s_2PhaseEx#Boiling_Winter_School.2C_.C3.A0_Aussois"
+  label: "Read on the MecaFlu team page"
 
 - date: 2024-11-09
   tag: Publication
