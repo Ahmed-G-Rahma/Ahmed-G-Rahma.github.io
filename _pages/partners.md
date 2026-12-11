@@ -5,6 +5,6 @@ permalink: /partners/
 author_profile: true
 ---
 
-Industrial and academic collaborations across six countries.
+Industrial and academic collaborations across seven countries.
 
 {% include partners-interactive.html %}
